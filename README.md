@@ -11,6 +11,8 @@
 I was responsible for designing the stack data structure, choosing a doubly linked list approach, and defining the t_node and t_stack structures. I also implemented all 11 Push_swap operations (sa, sb, ss, pa, pb, ra, rb, rr, rra, rrb, rrr), ensuring efficient node manipulation through pointer operations.
 ### Nov.25
 Today I implemented the simple O(n²) sorting strategy, added instruction printing to each stack operation, listed the current C source files in the top-level Makefile, and made the operations handle edge cases such as empty or one-element stacks safely.
+### Nov.28
+Today i implemented the Medium O(√n) sorting strategy, changed the structure of node in push_swap.h by adding to it the concept of `rank`. I also move the small_sort (hardcoded sorting method for when the size of stack a < 4) to its own script, and call it from the simple sort.
 
 ## Miko's Contribution
 ### nov 22
@@ -24,9 +26,13 @@ The functions takes the argument in string form and returns it as `long long`. I
 ### nov 25
 today I managed to finish the making of the stack with argument input. finishing the parsing making it ready for the operations. it checks for duplicate integers with some helper functions for the stack. it correctly frees up any allocated memory for any fail or error encountered.
 
-## Simple strategy — selection sort
+## Simple Strategy - Selection Sort
 The simple strategy repeatedly finds the smallest value remaining in stack a. It rotates that value to the top using the shorter direction (ra or rra), then pushes it onto stack b with pb. Once a is empty, it moves all values back with pa. The values are then in ascending order in a, with the smallest at the top.
 For n values, finding the minimum scans each remaining part of a, for O(n²) comparisons overall. Moving each minimum to the top takes at most about half the current stack size in rotations, so the total rotations are O(n²). The pb and pa operations add 2n moves. Therefore, the generated Push_swap operation count is O(n²), meeting the required simple-strategy complexity. The algorithm reuses the existing nodes and stack b, with O(1) extra space beyond the stacks.
+## Medium Strategy - Chunk-Based Sort
+Chunk-based sorting works by assigning each number a rank based on its relative value and dividing these ranks into chunks of size approximately equal to the square root of the input size. The algorithm then transfers elements from stack A to stack B chunk by chunk, rotating stack A whenever the top element does not belong to the current chunk. Once all elements have been transferred, they are pushed back to stack A in descending rank order, resulting in an ascendingly sorted stack.
+## Complex Strategy - Binary Radix Sort
+
 
 ## FAQs:
 1. Why use linked list rather than dynamic array?
