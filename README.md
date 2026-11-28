@@ -31,6 +31,8 @@ The simple strategy repeatedly finds the smallest value remaining in stack a. It
 For n values, finding the minimum scans each remaining part of a, for O(n²) comparisons overall. Moving each minimum to the top takes at most about half the current stack size in rotations, so the total rotations are O(n²). The pb and pa operations add 2n moves. Therefore, the generated Push_swap operation count is O(n²), meeting the required simple-strategy complexity. The algorithm reuses the existing nodes and stack b, with O(1) extra space beyond the stacks.
 ## Medium Strategy - Chunk-Based Sort
 Chunk-based sorting works by assigning each number a rank based on its relative value and dividing these ranks into chunks of size approximately equal to the square root of the input size. The algorithm then transfers elements from stack A to stack B chunk by chunk, rotating stack A whenever the top element does not belong to the current chunk. Once all elements have been transferred, they are pushed back to stack A in descending rank order, resulting in an ascendingly sorted stack.
+## Complex Strategy - Binary Radix Sort
+
 
 ## FAQs:
 1. Why use linked list rather than dynamic array?
