@@ -60,6 +60,8 @@ void		free_stack(t_stack *stack);
 t_node		*new_node(int number);
 long long	argument_checker(const char *nptr);
 int			is_dupe(t_stack *a, int arg);
+double		disorder_ratio(t_stack *a);
+
 
 /* Sorting */
 void		small_sort(t_stack *a, t_stack *b);

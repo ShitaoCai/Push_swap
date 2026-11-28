@@ -6,35 +6,42 @@
 /*   By: mde-rove <mde-rove@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2026/11/27 17:46:44 by mde-rove      #+#    #+#                 */
-/*   Updated: 2026/11/27 17:47:53 by mde-rove      ########   odam.nl         */
+/*   Updated: 2026/11/28 17:51:10 by mde-rove      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
+static long long	count_mistakes(t_node *first)
+{
+	long long	mistakes;
+	t_node		*after;
+
+	mistakes = 0;
+	while (first)
+	{
+		after = first->next;
+		while (after)
+		{
+			if (first->value > after->value)
+				mistakes += 1;
+			after = after->next;
+		}
+		first = first->next;
+	}
+	return (mistakes);
+}
+
 double	disorder_ratio(t_stack *a)
 {
-	t_node		*current;
-	t_node		*nxt;
 	long long	size_a;
-	double		pairs;
-	double		mistakes;
-	
-	current = a->top;
+	long long	mistakes;
+	long long	pairs;
+
 	size_a = a->size;
+	if (size_a < 2)
+		return (0);
 	pairs = (size_a * (size_a - 1)) / 2;
-	mistakes = 0;
-	while (current)
-	{
-		nxt = current->next;
-		while (nxt)
-		{
-			
-			if (current->value > nxt->value)
-				mistakes += 1;
-			nxt = nxt->next;
-		}
-		current = current->next;
-	}
-	return (mistakes / pairs);
+	mistakes = count_mistakes(a->top);
+	return ((double)mistakes / (double)pairs);
 }

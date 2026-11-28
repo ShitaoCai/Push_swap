@@ -27,7 +27,10 @@ The functions takes the argument in string form and returns it as `long long`. I
 today I managed to finish the making of the stack with argument input. finishing the parsing making it ready for the operations. it checks for duplicate integers with some helper functions for the stack. it correctly frees up any allocated memory for any fail or error encountered.
 
 ### nov 27
-fixed the edgecase on parsing and started the disorder function. using `double` and `long long` to be safe of for big stacks.
+fixed the edgecase on parsing and started the disorder function. using `double` and `long long` to be safe of for big stacks. 
+
+### nov 28
+fixed the disorder function and choosing to use all the numbers we calculate with as `long long`. this is because before saving a number to the correct datatype, the math happens before that, in the other `int` datatype. causing overflow when we read a stack of over 46.000 numbers. the `ARG_MAX` on the 42 schools computer is 2097152 bytes. technically that could mean around 147.000 arguments. making `long long` big enough for storing the pairs amount. the disorder function is not protected against `NULL` stacks, reasoning being for silent wrong argument passing. instead it would cause either a crash or unpredicted behaviour. 
 
 ## Simple strategy — selection sort
 The simple strategy repeatedly finds the smallest value remaining in stack a. It rotates that value to the top using the shorter direction (ra or rra), then pushes it onto stack b with pb. Once a is empty, it moves all values back with pa. The values are then in ascending order in a, with the smallest at the top.

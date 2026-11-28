@@ -88,9 +88,12 @@ int	main(int argc, char **argv)
 	b = new_stack();
 	if (b == NULL)
 		return (free_stack(a), 1);
-	if (a->size <= 5)
-		simple_sort(a, b);
-	else
-		medium_sort(a, b);
+
+	printf("disorder ratio: %f\n", disorder_ratio(a));
+
+	// if (a->size <= 5)
+	// 	simple_sort(a, b);
+	// else
+	// 	medium_sort(a, b);
 	return (free_stack(a), free_stack(b), 0);
 }
