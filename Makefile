@@ -21,7 +21,8 @@ SRCS = main.c \
 	src/parsing/node_helpers.c \
 	src/parsing/stack_helpers.c \
 	src/sorting/simple_sort.c \
-	src/sorting/medium_sort.c
+	src/sorting/medium_sort.c\
+	src/sorting/small_sort.c
 
 OBJS = $(SRCS:.c=.o)
 
