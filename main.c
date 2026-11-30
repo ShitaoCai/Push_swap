@@ -6,7 +6,7 @@
 /*   By: mde-rove <mde-rove@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2026/11/22 14:31:36 by mde-rove      #+#    #+#                 */
-/*   Updated: 2026/11/28 12:49:37 by shicai        ########   odam.nl         */
+/*   Updated: 2026/11/28 17:13:04 by mde-rove      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,9 +27,9 @@ long long	argument_checker(const char *nptr)
 		return (LLONG_MIN);
 	while ('0' <= *nptr && *nptr <= '9')
 	{
+		conv = conv * 10 + (*nptr - '0');
 		if ((conv * minus) < INT_MIN || INT_MAX < (conv * minus))
 			return (LLONG_MIN);
-		conv = conv * 10 + (*nptr - '0');
 		nptr++;
 	}
 	if (*nptr)
@@ -88,9 +88,12 @@ int	main(int argc, char **argv)
 	b = new_stack();
 	if (b == NULL)
 		return (free_stack(a), 1);
-	if (a->size <= 5)
-		simple_sort(a, b);
-	else
-		medium_sort(a, b);
+
+	printf("disorder ratio: %f\n", disorder_ratio(a));
+
+	// if (a->size <= 5)
+	// 	simple_sort(a, b);
+	// else
+	// 	medium_sort(a, b);
 	return (free_stack(a), free_stack(b), 0);
 }
