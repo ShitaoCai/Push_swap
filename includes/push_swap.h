@@ -6,7 +6,7 @@
 /*   By: shicai <shicai@student.codam.nl>             +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2026/11/21 14:39:55 by shicai        #+#    #+#                 */
-/*   Updated: 2026/11/25 18:45:23 by mde-rove      ########   odam.nl         */
+/*   Updated: 2026/11/28 12:17:15 by shicai        ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,6 +23,7 @@
 typedef struct s_node
 {
 	int				value;
+	int				rank;
 	struct s_node	*next;
 	struct s_node	*prev;
 }	t_node;
@@ -59,8 +60,12 @@ void		free_stack(t_stack *stack);
 t_node		*new_node(int number);
 long long	argument_checker(const char *nptr);
 int			is_dupe(t_stack *a, int arg);
+double		disorder_ratio(t_stack *a);
+
 
 /* Sorting */
+void		small_sort(t_stack *a, t_stack *b);
 void		simple_sort(t_stack *a, t_stack *b);
+void		medium_sort(t_stack *a, t_stack *b);
 
 #endif

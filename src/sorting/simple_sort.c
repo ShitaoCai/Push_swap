@@ -6,7 +6,7 @@
 /*   By: shicai <shicai@student.codam.nl>             +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2026/11/25 14:45:09 by shicai        #+#    #+#                 */
-/*   Updated: 2026/11/25 14:45:09 by shicai        ########   odam.nl         */
+/*   Updated: 2026/11/28 17:12:17 by mde-rove      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -82,6 +82,11 @@ void	simple_sort(t_stack *a, t_stack *b)
 
 	if (!a || !b || check_sorted(a))
 		return ;
+	if (a->size < 4)
+	{
+		small_sort(a, b);
+		return ;
+	}
 	while (a->size > 1)
 	{
 		minimum = find_min(a);
