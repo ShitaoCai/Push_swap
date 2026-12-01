@@ -35,6 +35,15 @@ typedef struct s_stack
 	int		size;
 }	t_stack;
 
+typedef enum e_strategy
+{
+	STRATEGY_NONE,
+	STRATEGY_SIMPLE,
+	STRATEGY_MEDIUM,
+	STRATEGY_COMPLEX,
+	STRATEGY_ADAPTIVE
+}	t_strategy;
+
 /* Swap operations */
 void		sa(t_stack *a);
 void		sb(t_stack *b);
@@ -66,6 +75,8 @@ double		disorder_ratio(t_stack *a);
 
 
 /* Sorting */
+t_strategy	strategy_selector(const char *arg);
+void		run_strategy(t_stack *a, t_stack *b, t_strategy strategy);
 void		small_sort(t_stack *a, t_stack *b);
 void		simple_sort(t_stack *a, t_stack *b);
 void		medium_sort(t_stack *a, t_stack *b);

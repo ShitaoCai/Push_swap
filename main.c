@@ -51,46 +51,55 @@ int	is_dupe(t_stack *a, int arg)
 	return (0);
 }
 
+static int	parse_numbers(t_stack *a, char **args)
+{
+	long long	number;
+
+	while (*args)
+	{
+		number = argument_checker(*args);
+		if (number == LLONG_MIN)
+			return (1);
+		if (is_dupe(a, (int)number))
+			return (1);
+		if (add_to_stack_bottom(a, (int)number))
+			return (1);
+		args++;
+	}
+	return (0);
+}
+
+static int	input_error(t_stack *a)
+{
+	free_stack(a);
+	ft_putendl_fd("Error", STDERR_FILENO);
+	return (1);
+}
+
 int	main(int argc, char **argv)
 {
-	int			i;
-	long long	number;
-	double		disorder;
+	t_strategy	strategy;
 	t_stack		*a;
 	t_stack		*b;
 
+	if (argc < 2)
+		return (0);
+	argv++;
+	strategy = strategy_selector(*argv);
+	if (strategy == STRATEGY_COMPLEX)
+		return (input_error(NULL));
+	if (strategy == STRATEGY_NONE)
+		strategy = STRATEGY_ADAPTIVE;
+	else
+		argv++;
 	a = new_stack();
-	if (a == NULL)
-		return (1);
-	i = 1;
-	while (i < argc)
-	{
-		number = argument_checker(argv[i]);
-		if (number == LLONG_MIN)
-		{
-			ft_printf("Error, invalid\n");
-			free_stack(a);
-			return (1);
-		}
-		if (is_dupe(a, number) == 1)
-		{
-			ft_printf("Error, dupe\n");
-			free_stack(a);
-			return (1);
-		}
-		if (add_to_stack_bottom(a, number) == 1)
-		{
-			ft_printf("Error, fail to add to stack\n");
-			free_stack(a);
-			return (1);
-		}
-		i++;
-	}
+	if (!a || !*argv || parse_numbers(a, argv))
+		return (input_error(a));
 	b = new_stack();
-	if (b == NULL)
-		return (free_stack(a), 1);
-	disorder = disorder_ratio(a);
-	printf("%f\n", disorder);
-	adaptive_sort(a, b, disorder);
-	return (free_stack(a), free_stack(b), 0);
+	if (!b)
+		return (input_error(a));
+	run_strategy(a, b, strategy);
+	free_stack(a);
+	free_stack(b);
+	return (0);
 }

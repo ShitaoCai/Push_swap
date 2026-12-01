@@ -12,14 +12,27 @@
 
 #include "push_swap.h"
 
-int strategy_selector(char *s)
+t_strategy	strategy_selector(const char *arg)
 {
-    if (!s)
-        return (0);
-    if (ft_strncmp(s, "--simple", sizeof("--simple")) == 0)
-	    return (1);
-    else if (ft_strncmp(s, "--medium", sizeof("--medium")) == 0)
-        return (2);
-    else
-        return (0);
+	if (!arg)
+		return (STRATEGY_NONE);
+	if (ft_strncmp(arg, "--simple", sizeof("--simple")) == 0)
+		return (STRATEGY_SIMPLE);
+	if (ft_strncmp(arg, "--medium", sizeof("--medium")) == 0)
+		return (STRATEGY_MEDIUM);
+	if (ft_strncmp(arg, "--complex", sizeof("--complex")) == 0)
+		return (STRATEGY_COMPLEX);
+	if (ft_strncmp(arg, "--adaptive", sizeof("--adaptive")) == 0)
+		return (STRATEGY_ADAPTIVE);
+	return (STRATEGY_NONE);
+}
+
+void	run_strategy(t_stack *a, t_stack *b, t_strategy strategy)
+{
+	if (strategy == STRATEGY_SIMPLE)
+		simple_sort(a, b);
+	else if (strategy == STRATEGY_MEDIUM)
+		medium_sort(a, b);
+	else if (strategy == STRATEGY_ADAPTIVE)
+		adaptive_sort(a, b, disorder_ratio(a));
 }
