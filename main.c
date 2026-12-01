@@ -6,7 +6,7 @@
 /*   By: mde-rove <mde-rove@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2026/11/22 14:31:36 by mde-rove      #+#    #+#                 */
-/*   Updated: 2026/11/28 17:13:04 by mde-rove      ########   odam.nl         */
+/*   Updated: 2026/11/30 14:28:41 by shicai        ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -90,7 +90,7 @@ int	main(int argc, char **argv)
 		return (free_stack(a), 1);
 
 	printf("disorder ratio: %f\n", disorder_ratio(a));
-
+	adaptive_sort(a, b);
 	// if (a->size <= 5)
 	// 	simple_sort(a, b);
 	// else
