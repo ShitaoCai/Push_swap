@@ -6,7 +6,7 @@
 /*   By: shicai <shicai@student.codam.nl>             +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2026/12/01 00:00:00 by shicai        #+#    #+#                 */
-/*   Updated: 2026/12/01 22:05:59 by shicai        ########   odam.nl         */
+/*   Updated: 2026/12/01 22:35:18 by shicai        ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -71,7 +71,7 @@ static void	reinsert_from_b(t_stack *a, t_stack *b)
 	}
 	if (!next_larger)
 		next_larger = find_smallest(a);
-	rotate_to(a, next_larger);
+	rotate_to_top(a, next_larger);
 	pa(a, b);
 }
 

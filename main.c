@@ -6,7 +6,7 @@
 /*   By: mde-rove <mde-rove@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2026/11/22 14:31:36 by mde-rove      #+#    #+#                 */
-/*   Updated: 2026/11/30 14:28:41 by shicai        ########   odam.nl         */
+/*   Updated: 2026/12/01 22:39:51 by shicai        ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -89,8 +89,8 @@ int	main(int argc, char **argv)
 	b = new_stack();
 	if (b == NULL)
 		return (free_stack(a), 1);
-
 	disorder = disorder_ratio(a);
+	printf("%f\n", disorder);
 	adaptive_sort(a, b, disorder);
 	return (free_stack(a), free_stack(b), 0);
 }
