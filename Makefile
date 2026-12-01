@@ -23,7 +23,9 @@ SRCS = main.c \
 	src/sorting/simple_sort.c \
 	src/sorting/medium_sort.c \
 	src/sorting/small_sort.c \
-	src/util/disorder.c
+	src/sorting/adaptive_sort.c \
+	src/utils/disorder.c 
+	
 
 OBJS = $(SRCS:.c=.o)
 
