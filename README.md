@@ -32,11 +32,17 @@ fixed the edgecase on parsing and started the disorder function. using `double` 
 ### nov 28
 fixed the disorder function and choosing to use all the numbers we calculate with as `long long`. this is because before saving a number to the correct datatype, the math happens before that, in the other `int` datatype. causing overflow when we read a stack of over 46.000 numbers. the `ARG_MAX` on the 42 schools computer is 2097152 bytes. technically that could mean around 147.000 arguments. making `long long` big enough for storing the pairs amount. the disorder function is not protected against `NULL` stacks, reasoning being for silent wrong argument passing. instead it would cause either a crash or unpredicted behaviour. 
 
-## Simple strategy — selection sort
+## Simple strategy - selection sort
 The simple strategy repeatedly finds the smallest value remaining in stack a. It rotates that value to the top using the shorter direction (ra or rra), then pushes it onto stack b with pb. Once a is empty, it moves all values back with pa. The values are then in ascending order in a, with the smallest at the top.
 For n values, finding the minimum scans each remaining part of a, for O(n²) comparisons overall. Moving each minimum to the top takes at most about half the current stack size in rotations, so the total rotations are O(n²). The pb and pa operations add 2n moves. Therefore, the generated Push_swap operation count is O(n²), meeting the required simple-strategy complexity. The algorithm reuses the existing nodes and stack b, with O(1) extra space beyond the stacks.
+
 ## Medium Strategy - Chunk-Based Sort
 Chunk-based sorting works by assigning each number a rank based on its relative value and dividing these ranks into chunks of size approximately equal to the square root of the input size. The algorithm then transfers elements from stack A to stack B chunk by chunk, rotating stack A whenever the top element does not belong to the current chunk. Once all elements have been transferred, they are pushed back to stack A in descending rank order, resulting in an ascendingly sorted stack.
+
+## Adaptive strategy for low disorder
+Below 0.2 disorder, the adaptive strategy first checks whether rotating the minimum to the top would sort stack A. If that fails, it checks whether removing either value in the first out-of-order pair leaves a stack that is sorted up to rotation. It can then move the misplaced value to stack B, rotate stack A to the insertion point, push the value back, and rotate the minimum to the top.
+Both fast paths use O(n) stack moves and O(1) extra space. The checks happen before any moves. If neither applies, the strategy uses medium sort, so the low-disorder branch as a whole does not have a worst-case O(n) move bound.
+
 ## Complex Strategy - Binary Radix Sort
 
 

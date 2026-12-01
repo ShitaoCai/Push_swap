@@ -55,6 +55,7 @@ int	main(int argc, char **argv)
 {
 	int			i;
 	long long	number;
+	double		disorder;
 	t_stack		*a;
 	t_stack		*b;
 
@@ -89,11 +90,7 @@ int	main(int argc, char **argv)
 	if (b == NULL)
 		return (free_stack(a), 1);
 
-	printf("disorder ratio: %f\n", disorder_ratio(a));
-	adaptive_sort(a, b);
-	// if (a->size <= 5)
-	// 	simple_sort(a, b);
-	// else
-	// 	medium_sort(a, b);
+	disorder = disorder_ratio(a);
+	adaptive_sort(a, b, disorder);
 	return (free_stack(a), free_stack(b), 0);
 }

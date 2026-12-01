@@ -70,6 +70,9 @@ void		small_sort(t_stack *a, t_stack *b);
 void		simple_sort(t_stack *a, t_stack *b);
 void		medium_sort(t_stack *a, t_stack *b);
 
-void		adaptive_sort(t_stack *a, t_stack *b);
+void		adaptive_sort(t_stack *a, t_stack *b, double disorder);
+int			try_low_disorder_sort(t_stack *a, t_stack *b);
+int			can_sort_with_rotation(t_stack *a, t_node *smallest);
+t_node		*find_misplaced_node(t_stack *a);
 
 #endif

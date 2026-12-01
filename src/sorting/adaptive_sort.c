@@ -12,16 +12,18 @@
 
 #include "push_swap.h"
 
-void	adaptive_sort(t_stack *a, t_stack *b)
+/* waiting for the complex sort to be plugged in for high disorder */
+void	adaptive_sort(t_stack *a, t_stack *b, double disorder)
 {
-    if (disorder_ratio(a) == 0)
-        return ;
-    else if (disorder_ratio(a) <= 0.2)
-        simple_sort(a, b);
-    else if (disorder_ratio(a) <= 0.5 && disorder_ratio(a) >= 0.2)
-        medium_sort(a, b);
-    else
-        ft_printf("Complex sort not done yet...");
-        /* complex_sort(a, b); */
-    return ;
+	if (disorder == 0.0)
+		return ;
+	if (disorder < 0.2)
+	{
+		if (!try_low_disorder_sort(a, b))
+			medium_sort(a, b);
+	}
+	else if (disorder < 0.5)
+		medium_sort(a, b);
+	else
+		medium_sort(a, b);
 }
