@@ -6,7 +6,7 @@
 /*   By: shicai <shicai@student.codam.nl>             +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2026/11/21 14:39:55 by shicai        #+#    #+#                 */
-/*   Updated: 2026/11/28 12:17:15 by shicai        ########   odam.nl         */
+/*   Updated: 2026/12/01 17:51:15 by mde-rove      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,7 +23,7 @@
 typedef struct s_node
 {
 	int				value;
-	int				rank;
+	unsigned int	rank;
 	struct s_node	*next;
 	struct s_node	*prev;
 }	t_node;
@@ -64,6 +64,7 @@ double		disorder_ratio(t_stack *a);
 
 
 /* Sorting */
+int			assign_ranks(t_stack *a);
 void		small_sort(t_stack *a, t_stack *b);
 void		simple_sort(t_stack *a, t_stack *b);
 void		medium_sort(t_stack *a, t_stack *b);

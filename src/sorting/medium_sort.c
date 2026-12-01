@@ -6,13 +6,13 @@
 /*   By: shicai <shicai@student.codam.nl>             +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2026/11/28 12:00:00 by shicai        #+#    #+#                 */
-/*   Updated: 2026/11/28 14:50:00 by shicai        ########   odam.nl         */
+/*   Updated: 2026/12/01 17:50:50 by mde-rove      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-static int	assign_ranks(t_stack *a)
+int	assign_ranks(t_stack *a)
 {
 	t_node	*node;
 	t_node	*other;
@@ -82,10 +82,10 @@ static void	restore_rank(t_stack *a, t_stack *b, int target)
 
 void	medium_sort(t_stack *a, t_stack *b)
 {
-	int	size;
-	int	width;
-	int	low;
-	int	high;
+	unsigned int	size;
+	int				width;
+	int				low;
+	int				high;
 
 	if (!a || !b)
 		return ;

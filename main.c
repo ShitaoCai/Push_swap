@@ -6,7 +6,7 @@
 /*   By: mde-rove <mde-rove@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2026/11/22 14:31:36 by mde-rove      #+#    #+#                 */
-/*   Updated: 2026/11/28 17:13:04 by mde-rove      ########   odam.nl         */
+/*   Updated: 2026/12/01 18:08:07 by mde-rove      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -59,41 +59,22 @@ int	main(int argc, char **argv)
 	t_stack		*b;
 
 	a = new_stack();
-	if (a == NULL)
-		return (1);
+	b = new_stack();
+	if (a == NULL || b == NULL)
+		return (free_stack(a), free_stack(b), 1);
 	i = 1;
 	while (i < argc)
 	{
 		number = argument_checker(argv[i]);
 		if (number == LLONG_MIN)
-		{
-			ft_printf("Error, invalid\n");
-			free_stack(a);
-			return (1);
-		}
+			return (ft_printf("Error\n"), free_stack(a), 1);
 		if (is_dupe(a, number) == 1)
-		{
-			ft_printf("Error, dupe\n");
-			free_stack(a);
-			return (1);
-		}
+			return (ft_printf("Error\n"), free_stack(a), 1);
+
 		if (add_to_stack_bottom(a, number) == 1)
-		{
-			ft_printf("Error, fail to add to stack\n");
-			free_stack(a);
-			return (1);
-		}
+			return (ft_printf("Error\n"), free_stack(a), 1);
 		i++;
 	}
-	b = new_stack();
-	if (b == NULL)
-		return (free_stack(a), 1);
-
-	printf("disorder ratio: %f\n", disorder_ratio(a));
-
-	// if (a->size <= 5)
-	// 	simple_sort(a, b);
-	// else
-	// 	medium_sort(a, b);
+	
 	return (free_stack(a), free_stack(b), 0);
 }
