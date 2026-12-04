@@ -1,7 +1,7 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        ::::::::            */
-/*   low_disorder_sort.c                                :+:    :+:            */
+/*   rotation_sort.c                                    :+:    :+:            */
 /*                                                     +:+                    */
 /*   By: shicai <shicai@student.codam.nl>             +#+                     */
 /*                                                   +#+                      */
@@ -74,18 +74,15 @@ static int	can_sort_with_rotation(t_stack *a, t_node *smallest)
 	return (1);
 }
 
-void	low_disorder_sort(t_stack *a, t_stack *b)
+int	try_rotation_sort(t_stack *a)
 {
 	t_node	*smallest;
 
-	if (a->size <= 3)
-	{
-		small_sort(a);
-		return ;
-	}
+	if (a->size < 2)
+		return (1);
 	smallest = find_smallest(a);
-	if (can_sort_with_rotation(a, smallest))
-		rotate_to_top(a, smallest);
-	else
-		simple_sort(a, b);
+	if (!can_sort_with_rotation(a, smallest))
+		return (0);
+	rotate_to_top(a, smallest);
+	return (1);
 }

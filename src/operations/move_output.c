@@ -12,13 +12,31 @@
 
 #include "push_swap.h"
 
-void	emit_move(t_stack *stack, const char *move)
+const char	*move_name(t_move move)
 {
-	if (stack->output)
+	static const char *const	names[MOVE_COUNT] = {
+		"sa\n", "sb\n", "ss\n", "pa\n", "pb\n", "ra\n",
+		"rb\n", "rr\n", "rra\n", "rrb\n", "rrr\n"
+	};
+
+	return (names[move]);
+}
+
+void	emit_move(t_stack *stack, t_move move)
+{
+	t_move_output	*output;
+	const char		*name;
+
+	output = stack->output;
+	if (output)
 	{
-		stack->output->count++;
-		if (stack->output->count_only)
+		if (output->bench || output->count_only)
+			output->count++;
+		if (output->bench)
+			output->per_move[move]++;
+		if (output->count_only)
 			return ;
 	}
-	write(STDOUT_FILENO, move, ft_strlen(move));
+	name = move_name(move);
+	write(STDOUT_FILENO, name, ft_strlen(name));
 }

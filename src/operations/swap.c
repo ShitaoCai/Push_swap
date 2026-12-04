@@ -28,7 +28,7 @@ void	sa(t_stack *a)
 	if (!a || a->size < 2)
 		return ;
 	swap_stack(a);
-	emit_move(a, "sa\n");
+	emit_move(a, MOVE_SA);
 }
 
 void	sb(t_stack *b)
@@ -36,7 +36,7 @@ void	sb(t_stack *b)
 	if (!b || b->size < 2)
 		return ;
 	swap_stack(b);
-	emit_move(b, "sb\n");
+	emit_move(b, MOVE_SB);
 }
 
 void	ss(t_stack *a, t_stack *b)
@@ -57,5 +57,5 @@ void	ss(t_stack *a, t_stack *b)
 	if (!a)
 		a = b;
 	if (changed)
-		emit_move(a, "ss\n");
+		emit_move(a, MOVE_SS);
 }

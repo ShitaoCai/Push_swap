@@ -27,25 +27,36 @@ t_strategy	strategy_selector(const char *arg)
 	return (STRATEGY_NONE);
 }
 
-static void	read_count_flag(char ***args, t_move_output *output)
+static int	read_output_flag(const char *arg, t_move_output *output)
 {
-	if (!output->count_only && **args
-		&& ft_strncmp(**args, "--count", sizeof("--count")) == 0)
-	{
+	if (output->count_only || output->bench)
+		return (0);
+	if (ft_strncmp(arg, "--count", sizeof("--count")) == 0)
 		output->count_only = 1;
-		(*args)++;
-	}
+	else if (ft_strncmp(arg, "--bench", sizeof("--bench")) == 0)
+		output->bench = 1;
+	else
+		return (0);
+	return (1);
 }
 
 t_strategy	parse_options(char ***args, t_move_output *output)
 {
 	t_strategy	strategy;
 
-	read_count_flag(args, output);
-	strategy = strategy_selector(**args);
-	if (strategy != STRATEGY_NONE)
+	strategy = STRATEGY_NONE;
+	while (**args)
+	{
+		if (!read_output_flag(**args, output))
+		{
+			if (strategy != STRATEGY_NONE)
+				break ;
+			strategy = strategy_selector(**args);
+			if (strategy == STRATEGY_NONE)
+				break ;
+		}
 		(*args)++;
-	read_count_flag(args, output);
+	}
 	if (strategy == STRATEGY_NONE)
 		return (STRATEGY_ADAPTIVE);
 	return (strategy);
@@ -54,14 +65,26 @@ t_strategy	parse_options(char ***args, t_move_output *output)
 void	run_strategy(t_stack *a, t_stack *b, t_strategy strategy,
 		t_move_output *output)
 {
+	double		disorder;
+	t_strategy	method;
+
 	a->output = output;
 	b->output = output;
+	disorder = 0.0;
+	if (output->bench || strategy == STRATEGY_ADAPTIVE)
+		disorder = disorder_ratio(a);
+	method = strategy;
 	if (strategy == STRATEGY_SIMPLE)
 		simple_sort(a, b);
 	else if (strategy == STRATEGY_MEDIUM)
 		medium_sort(a, b);
 	else if (strategy == STRATEGY_ADAPTIVE)
-		adaptive_sort(a, b, disorder_ratio(a));
+		method = adaptive_sort(a, b, disorder);
 	if (output->count_only)
-		ft_printf("%u\n", output->count);
+	{
+		put_move_count(output->count, STDOUT_FILENO);
+		ft_putchar_fd('\n', STDOUT_FILENO);
+	}
+	if (output->bench)
+		print_benchmark(output, disorder, strategy, method);
 }
