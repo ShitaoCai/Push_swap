@@ -47,9 +47,9 @@ static int	chunk_width(int size)
 	return (width);
 }
 
-static void	push_chunk(t_stack *a, t_stack *b, int low, int high)
+static void	push_chunk(t_stack *a, t_stack *b, unsigned int low, unsigned int high)
 {
-	int	left;
+	unsigned int	left;
 
 	left = a->size;
 	while (left > 0)
@@ -62,7 +62,7 @@ static void	push_chunk(t_stack *a, t_stack *b, int low, int high)
 	}
 }
 
-static void	restore_rank(t_stack *a, t_stack *b, int target)
+static void	restore_rank(t_stack *a, t_stack *b, unsigned int target)
 {
 	int	rotations;
 
@@ -83,9 +83,9 @@ static void	restore_rank(t_stack *a, t_stack *b, int target)
 void	medium_sort(t_stack *a, t_stack *b)
 {
 	unsigned int	size;
-	int				width;
-	int				low;
-	int				high;
+	unsigned int	width;
+	unsigned int	low;
+	unsigned int	high;
 
 	if (!a || !b)
 		return ;

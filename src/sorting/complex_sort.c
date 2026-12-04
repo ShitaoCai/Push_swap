@@ -27,11 +27,11 @@ void	complex_sort(t_stack *a, t_stack *b)
 		size = a -> size;
 		while (size--)
 		{
-			if ((node -> rank) >> k)
+			if ((node -> rank) >> k & 1)
 				ra(a);
 			else
 				pb(a, b);
-			node = node -> next;
+			node = a -> top;
 		}
 		while (b -> top)
 			pa(a, b);

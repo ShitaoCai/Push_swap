@@ -50,8 +50,8 @@ static t_node	*find_min(t_stack *a)
 
 static int	rotation_checker(t_stack *a, t_node *target)
 {
-	t_node	*current;
-	int		count;
+	t_node			*current;
+	unsigned int	count;
 
 	current = a->top;
 	count = 0;
