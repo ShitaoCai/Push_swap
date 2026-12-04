@@ -6,94 +6,41 @@
 /*   By: mde-rove <mde-rove@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2026/11/22 14:31:36 by mde-rove      #+#    #+#                 */
-/*   Updated: 2026/11/28 17:13:04 by mde-rove      ########   odam.nl         */
+/*   Updated: 2026/12/04 14:34:00 by shicai        ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-long long	argument_checker(const char *nptr)
+static int	input_error(t_stack *a)
 {
-	long long	conv;
-	long long	minus;
-
-	conv = 0;
-	minus = 1;
-	if (*nptr == '-')
-		minus = -1;
-	if (*nptr == '+' || *nptr == '-')
-		nptr++;
-	if (!(*nptr))
-		return (LLONG_MIN);
-	while ('0' <= *nptr && *nptr <= '9')
-	{
-		conv = conv * 10 + (*nptr - '0');
-		if ((conv * minus) < INT_MIN || INT_MAX < (conv * minus))
-			return (LLONG_MIN);
-		nptr++;
-	}
-	if (*nptr)
-		return (LLONG_MIN);
-	return (conv * minus);
-}
-
-int	is_dupe(t_stack *a, int arg)
-{
-	t_node	*check;
-
-	check = a->top;
-	while (check)
-	{
-		if (check->value == arg)
-			return (1);
-		check = check->next;
-	}
-	return (0);
+	free_stack(a);
+	ft_putendl_fd("Error", STDERR_FILENO);
+	return (1);
 }
 
 int	main(int argc, char **argv)
 {
-	int			i;
-	long long	number;
-	t_stack		*a;
-	t_stack		*b;
+	t_strategy		strategy;
+	t_stack			*a;
+	t_stack			*b;
+	t_move_output	output;
 
+	if (argc < 2)
+		return (0);
+	ft_bzero(&output, sizeof(output));
+	argv++;
+	strategy = parse_options(&argv, &output);
+	if (strategy == STRATEGY_COMPLEX)
+		return (input_error(NULL));
 	a = new_stack();
-	if (a == NULL)
-		return (1);
-	i = 1;
-	while (i < argc)
-	{
-		number = argument_checker(argv[i]);
-		if (number == LLONG_MIN)
-		{
-			ft_printf("Error, invalid\n");
-			free_stack(a);
-			return (1);
-		}
-		if (is_dupe(a, number) == 1)
-		{
-			ft_printf("Error, dupe\n");
-			free_stack(a);
-			return (1);
-		}
-		if (add_to_stack_bottom(a, number) == 1)
-		{
-			ft_printf("Error, fail to add to stack\n");
-			free_stack(a);
-			return (1);
-		}
-		i++;
-	}
+	if (!a || !*argv || parse_numbers(a, argv))
+		return (input_error(a));
 	b = new_stack();
-	if (b == NULL)
-		return (free_stack(a), 1);
-
-	printf("disorder ratio: %f\n", disorder_ratio(a));
-
-	// if (a->size <= 5)
-	// 	simple_sort(a, b);
-	// else
-	// 	medium_sort(a, b);
-	return (free_stack(a), free_stack(b), 0);
+	if (!b)
+		return (input_error(a));
+	run_strategy(a, b, strategy, &output);
+	free_stack(a);
+	free_stack(b);
+	return (0);
 }

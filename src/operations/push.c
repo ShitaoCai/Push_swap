@@ -38,7 +38,7 @@ void	pa(t_stack *a, t_stack *b)
 	if (!a || !b || !b->top)
 		return ;
 	push_stack(a, b);
-	ft_printf("pa\n");
+	emit_move(a, MOVE_PA);
 }
 
 void	pb(t_stack *a, t_stack *b)
@@ -46,5 +46,5 @@ void	pb(t_stack *a, t_stack *b)
 	if (!a || !b || !a->top)
 		return ;
 	push_stack(b, a);
-	ft_printf("pb\n");
+	emit_move(b, MOVE_PB);
 }
