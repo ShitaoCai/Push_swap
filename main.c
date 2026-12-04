@@ -78,27 +78,25 @@ static int	input_error(t_stack *a)
 
 int	main(int argc, char **argv)
 {
-	t_strategy	strategy;
-	t_stack		*a;
-	t_stack		*b;
+	t_strategy		strategy;
+	t_stack			*a;
+	t_stack			*b;
+	t_move_output	output;
 
 	if (argc < 2)
 		return (0);
+	ft_bzero(&output, sizeof(output));
 	argv++;
-	strategy = strategy_selector(*argv);
+	strategy = parse_options(&argv, &output);
 	if (strategy == STRATEGY_COMPLEX)
 		return (input_error(NULL));
-	if (strategy == STRATEGY_NONE)
-		strategy = STRATEGY_ADAPTIVE;
-	else
-		argv++;
 	a = new_stack();
 	if (!a || !*argv || parse_numbers(a, argv))
 		return (input_error(a));
 	b = new_stack();
 	if (!b)
 		return (input_error(a));
-	run_strategy(a, b, strategy);
+	run_strategy(a, b, strategy, &output);
 	free_stack(a);
 	free_stack(b);
 	return (0);

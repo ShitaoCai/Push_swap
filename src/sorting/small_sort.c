@@ -14,20 +14,12 @@
 
 static void	sort_three(t_stack *a);
 
-void	small_sort(t_stack *a, t_stack *b)
+void	small_sort(t_stack *a)
 {
-	if (a->size < 2 || a->size > 3 || !b)
-		return ;
-	else if (a->size == 2)
-	{
+	if (a->size == 2 && a->top->value > a->bottom->value)
 		sa(a);
-		return ;
-	}
 	else if (a->size == 3)
-	{
 		sort_three(a);
-		return ;
-	}
 }
 
 static void	sort_three(t_stack *a)

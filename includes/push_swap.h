@@ -28,11 +28,18 @@ typedef struct s_node
 	struct s_node	*prev;
 }	t_node;
 
+typedef struct s_move_output
+{
+	unsigned int	count;
+	int				count_only;
+}	t_move_output;
+
 typedef struct s_stack
 {
-	t_node	*top;
-	t_node	*bottom;
-	int		size;
+	t_node			*top;
+	t_node			*bottom;
+	int				size;
+	t_move_output	*output;
 }	t_stack;
 
 typedef enum e_strategy
@@ -43,6 +50,8 @@ typedef enum e_strategy
 	STRATEGY_COMPLEX,
 	STRATEGY_ADAPTIVE
 }	t_strategy;
+
+void		emit_move(t_stack *stack, const char *move);
 
 /* Swap operations */
 void		sa(t_stack *a);
@@ -73,17 +82,16 @@ int			is_dupe(t_stack *a, int arg);
 /* Disorder metric */
 double		disorder_ratio(t_stack *a);
 
-
 /* Sorting */
 t_strategy	strategy_selector(const char *arg);
-void		run_strategy(t_stack *a, t_stack *b, t_strategy strategy);
-void		small_sort(t_stack *a, t_stack *b);
+t_strategy	parse_options(char ***args, t_move_output *output);
+void		run_strategy(t_stack *a, t_stack *b, t_strategy strategy,
+				t_move_output *output);
+void		small_sort(t_stack *a);
 void		simple_sort(t_stack *a, t_stack *b);
 void		medium_sort(t_stack *a, t_stack *b);
 
 void		adaptive_sort(t_stack *a, t_stack *b, double disorder);
-int			try_low_disorder_sort(t_stack *a, t_stack *b);
-int			can_sort_with_rotation(t_stack *a, t_node *smallest);
-t_node		*find_misplaced_node(t_stack *a);
+void		low_disorder_sort(t_stack *a, t_stack *b);
 
 #endif

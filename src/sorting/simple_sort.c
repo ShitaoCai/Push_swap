@@ -82,11 +82,6 @@ void	simple_sort(t_stack *a, t_stack *b)
 
 	if (!a || !b || check_sorted(a))
 		return ;
-	if (a->size < 4)
-	{
-		small_sort(a, b);
-		return ;
-	}
 	while (a->size > 1)
 	{
 		minimum = find_min(a);

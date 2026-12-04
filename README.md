@@ -40,8 +40,7 @@ For n values, finding the minimum scans each remaining part of a, for O(n²) com
 Chunk-based sorting works by assigning each number a rank based on its relative value and dividing these ranks into chunks of size approximately equal to the square root of the input size. The algorithm then transfers elements from stack A to stack B chunk by chunk, rotating stack A whenever the top element does not belong to the current chunk. Once all elements have been transferred, they are pushed back to stack A in descending rank order, resulting in an ascendingly sorted stack.
 
 ## Adaptive strategy for low disorder
-Below 0.2 disorder, the adaptive strategy first checks whether rotating the minimum to the top would sort stack A. If that fails, it checks whether removing either value in the first out-of-order pair leaves a stack that is sorted up to rotation. It can then move the misplaced value to stack B, rotate stack A to the insertion point, push the value back, and rotate the minimum to the top.
-Both fast paths use O(n) stack moves and O(1) extra space. The checks happen before any moves. If neither applies, the strategy uses medium sort, so the low-disorder branch as a whole does not have a worst-case O(n) move bound.
+Adaptive handles stacks of up to three values with the small sorter before applying the disorder thresholds. For larger stacks below 0.2 disorder, it checks whether rotating the minimum to the top would sort stack A. If so, it uses the shorter rotation direction, which takes O(n) moves. Otherwise, it runs selection sort. The low-disorder branch uses O(n²) moves in the worst case and O(1) extra space beyond the stacks.
 
 ## Complex Strategy - Binary Radix Sort
 

@@ -52,48 +52,40 @@ static void	rotate_to_top(t_stack *a, t_node *target)
 	}
 }
 
-/* Put the value back directly before the smallest value greater than it. */
-static void	reinsert_from_b(t_stack *a, t_stack *b)
+/* Read from the smallest node and wrap from the bottom back to the top. */
+static int	can_sort_with_rotation(t_stack *a, t_node *smallest)
 {
 	t_node	*current;
-	t_node	*next_larger;
-	int		value;
+	t_node	*next;
 
-	value = b->top->value;
-	next_larger = NULL;
-	current = a->top;
-	while (current)
+	current = smallest;
+	next = current->next;
+	if (!next)
+		next = a->top;
+	while (next != smallest)
 	{
-		if (current->value > value
-			&& (!next_larger || current->value < next_larger->value))
-			next_larger = current;
-		current = current->next;
+		if (current->value > next->value)
+			return (0);
+		current = next;
+		next = current->next;
+		if (!next)
+			next = a->top;
 	}
-	if (!next_larger)
-		next_larger = find_smallest(a);
-	rotate_to_top(a, next_larger);
-	pa(a, b);
+	return (1);
 }
 
-int	try_low_disorder_sort(t_stack *a, t_stack *b)
+void	low_disorder_sort(t_stack *a, t_stack *b)
 {
 	t_node	*smallest;
-	t_node	*misplaced;
 
-	if (a->size < 2)
-		return (1);
+	if (a->size <= 3)
+	{
+		small_sort(a);
+		return ;
+	}
 	smallest = find_smallest(a);
 	if (can_sort_with_rotation(a, smallest))
-	{
 		rotate_to_top(a, smallest);
-		return (1);
-	}
-	misplaced = find_misplaced_node(a);
-	if (!misplaced)
-		return (0);
-	rotate_to_top(a, misplaced);
-	pb(a, b);
-	reinsert_from_b(a, b);
-	rotate_to_top(a, find_smallest(a));
-	return (1);
+	else
+		simple_sort(a, b);
 }

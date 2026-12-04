@@ -15,6 +15,7 @@ PRINTF = $(PRINTF_DIR)/libftprintf.a
 
 SRCS = main.c \
 	src/operations/push.c \
+	src/operations/move_output.c \
 	src/operations/reverse_rotate.c \
 	src/operations/rotate.c \
 	src/operations/swap.c \
@@ -25,7 +26,6 @@ SRCS = main.c \
 	src/sorting/small_sort.c \
 	src/sorting/adaptive_sort.c \
 	src/sorting/low_disorder_sort.c \
-	src/sorting/low_disorder_checks.c \
 	src/utils/disorder.c \
 	src/utils/strategy_selector.c
 

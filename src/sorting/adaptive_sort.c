@@ -17,11 +17,8 @@ void	adaptive_sort(t_stack *a, t_stack *b, double disorder)
 {
 	if (disorder == 0.0)
 		return ;
-	if (disorder < 0.2)
-	{
-		if (!try_low_disorder_sort(a, b))
-			medium_sort(a, b);
-	}
+	if (a->size <= 3 || disorder < 0.2)
+		low_disorder_sort(a, b);
 	else if (disorder < 0.5)
 		medium_sort(a, b);
 	else
