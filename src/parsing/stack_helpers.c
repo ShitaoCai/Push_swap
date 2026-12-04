@@ -22,6 +22,7 @@ t_stack	*new_stack(void)
 	stack -> top = NULL;
 	stack -> bottom = NULL;
 	stack -> size = 0;
+	stack -> output = NULL;
 	return (stack);
 }
 

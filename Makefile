@@ -15,15 +15,20 @@ PRINTF = $(PRINTF_DIR)/libftprintf.a
 
 SRCS = main.c \
 	src/operations/push.c \
+	src/operations/move_output.c \
 	src/operations/reverse_rotate.c \
 	src/operations/rotate.c \
 	src/operations/swap.c \
 	src/parsing/node_helpers.c \
+	src/parsing/parse_numbers.c \
 	src/parsing/stack_helpers.c \
 	src/sorting/simple_sort.c \
 	src/sorting/medium_sort.c \
-	src/sorting/small_sort.c \
-	src/util/disorder.c
+	src/sorting/adaptive_sort.c \
+	src/sorting/rotation_sort.c \
+	src/utils/disorder.c \
+	src/utils/benchmark.c \
+	src/utils/strategy_selector.c
 
 OBJS = $(SRCS:.c=.o)
 

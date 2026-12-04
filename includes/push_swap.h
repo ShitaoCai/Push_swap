@@ -6,7 +6,7 @@
 /*   By: shicai <shicai@student.codam.nl>             +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2026/11/21 14:39:55 by shicai        #+#    #+#                 */
-/*   Updated: 2026/12/01 17:51:15 by mde-rove      ########   odam.nl         */
+/*   Updated: 2026/11/30 14:12:38 by shicai        ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,12 +28,53 @@ typedef struct s_node
 	struct s_node	*prev;
 }	t_node;
 
+typedef enum e_move
+{
+	MOVE_SA,
+	MOVE_SB,
+	MOVE_SS,
+	MOVE_PA,
+	MOVE_PB,
+	MOVE_RA,
+	MOVE_RB,
+	MOVE_RR,
+	MOVE_RRA,
+	MOVE_RRB,
+	MOVE_RRR,
+	MOVE_COUNT
+}	t_move;
+
+typedef struct s_move_output
+{
+	unsigned long long	count;
+	unsigned long long	per_move[MOVE_COUNT];
+	int					count_only;
+	int					bench;
+}	t_move_output;
+
 typedef struct s_stack
 {
-	t_node	*top;
-	t_node	*bottom;
-	int		size;
+	t_node			*top;
+	t_node			*bottom;
+	int				size;
+	t_move_output	*output;
 }	t_stack;
+
+typedef enum e_strategy
+{
+	STRATEGY_NONE,
+	STRATEGY_SIMPLE,
+	STRATEGY_MEDIUM,
+	STRATEGY_COMPLEX,
+	STRATEGY_ADAPTIVE,
+	STRATEGY_ROTATION
+}	t_strategy;
+
+const char	*move_name(t_move move);
+void		emit_move(t_stack *stack, t_move move);
+void		put_move_count(unsigned long long count, int fd);
+void		print_benchmark(t_move_output *output, double disorder,
+				t_strategy strategy, t_strategy method);
 
 /* Swap operations */
 void		sa(t_stack *a);
@@ -53,20 +94,26 @@ void		rr(t_stack *a, t_stack *b);
 void		rra(t_stack *a);
 void		rrb(t_stack *b);
 void		rrr(t_stack *a, t_stack *b);
+
 /* Parsing */
 t_stack		*new_stack(void);
 int			add_to_stack_bottom(t_stack *a, int number);
 void		free_stack(t_stack *stack);
 t_node		*new_node(int number);
-long long	argument_checker(const char *nptr);
-int			is_dupe(t_stack *a, int arg);
+int			parse_numbers(t_stack *a, char **args);
+
+/* Disorder metric */
 double		disorder_ratio(t_stack *a);
 
-
 /* Sorting */
-int			assign_ranks(t_stack *a);
-void		small_sort(t_stack *a, t_stack *b);
+t_strategy	strategy_selector(const char *arg);
+t_strategy	parse_options(char ***args, t_move_output *output);
+void		run_strategy(t_stack *a, t_stack *b, t_strategy strategy,
+				t_move_output *output);
 void		simple_sort(t_stack *a, t_stack *b);
 void		medium_sort(t_stack *a, t_stack *b);
+
+t_strategy	adaptive_sort(t_stack *a, t_stack *b, double disorder);
+int			try_rotation_sort(t_stack *a);
 
 #endif

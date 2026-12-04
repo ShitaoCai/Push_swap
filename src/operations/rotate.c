@@ -32,7 +32,7 @@ void	ra(t_stack *a)
 	if (!a || a->size < 2)
 		return ;
 	rotate_stack(a);
-	ft_printf("ra\n");
+	emit_move(a, MOVE_RA);
 }
 
 void	rb(t_stack *b)
@@ -40,7 +40,7 @@ void	rb(t_stack *b)
 	if (!b || b->size < 2)
 		return ;
 	rotate_stack(b);
-	ft_printf("rb\n");
+	emit_move(b, MOVE_RB);
 }
 
 void	rr(t_stack *a, t_stack *b)
@@ -58,6 +58,8 @@ void	rr(t_stack *a, t_stack *b)
 		rotate_stack(b);
 		changed = 1;
 	}
+	if (!a)
+		a = b;
 	if (changed)
-		ft_printf("rr\n");
+		emit_move(a, MOVE_RR);
 }
