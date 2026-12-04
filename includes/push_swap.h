@@ -100,8 +100,7 @@ t_stack		*new_stack(void);
 int			add_to_stack_bottom(t_stack *a, int number);
 void		free_stack(t_stack *stack);
 t_node		*new_node(int number);
-long long	argument_checker(const char *nptr);
-int			is_dupe(t_stack *a, int arg);
+int			parse_numbers(t_stack *a, char **args);
 
 /* Disorder metric */
 double		disorder_ratio(t_stack *a);

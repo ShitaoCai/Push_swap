@@ -20,6 +20,7 @@ SRCS = main.c \
 	src/operations/rotate.c \
 	src/operations/swap.c \
 	src/parsing/node_helpers.c \
+	src/parsing/parse_numbers.c \
 	src/parsing/stack_helpers.c \
 	src/sorting/simple_sort.c \
 	src/sorting/medium_sort.c \
