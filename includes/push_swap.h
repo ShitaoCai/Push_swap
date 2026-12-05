@@ -23,7 +23,7 @@
 typedef struct s_node
 {
 	int				value;
-	int				rank;
+	unsigned int	rank;
 	struct s_node	*next;
 	struct s_node	*prev;
 }	t_node;
@@ -56,7 +56,7 @@ typedef struct s_stack
 {
 	t_node			*top;
 	t_node			*bottom;
-	int				size;
+	unsigned int	size;
 	t_move_output	*output;
 }	t_stack;
 
@@ -111,8 +111,9 @@ t_strategy	parse_options(char ***args, t_move_output *output);
 void		run_strategy(t_stack *a, t_stack *b, t_strategy strategy,
 				t_move_output *output);
 void		simple_sort(t_stack *a, t_stack *b);
+int			assign_ranks(t_stack *a);
 void		medium_sort(t_stack *a, t_stack *b);
-
+void		complex_sort(t_stack *a, t_stack *b);
 t_strategy	adaptive_sort(t_stack *a, t_stack *b, double disorder);
 int			try_rotation_sort(t_stack *a);
 

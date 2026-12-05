@@ -31,8 +31,6 @@ int	main(int argc, char **argv)
 	ft_bzero(&output, sizeof(output));
 	argv++;
 	strategy = parse_options(&argv, &output);
-	if (strategy == STRATEGY_COMPLEX)
-		return (input_error(NULL));
 	a = new_stack();
 	if (!a || !*argv || parse_numbers(a, argv))
 		return (input_error(a));

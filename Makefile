@@ -24,6 +24,7 @@ SRCS = main.c \
 	src/parsing/stack_helpers.c \
 	src/sorting/simple_sort.c \
 	src/sorting/medium_sort.c \
+	src/sorting/complex_sort.c \
 	src/sorting/adaptive_sort.c \
 	src/sorting/rotation_sort.c \
 	src/utils/disorder.c \

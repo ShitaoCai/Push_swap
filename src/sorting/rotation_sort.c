@@ -30,8 +30,8 @@ static t_node	*find_smallest(t_stack *a)
 
 static void	rotate_to_top(t_stack *a, t_node *target)
 {
-	t_node	*node;
-	int		steps;
+	t_node			*node;
+	unsigned int	steps;
 
 	node = a->top;
 	steps = 0;

@@ -78,6 +78,8 @@ void	run_strategy(t_stack *a, t_stack *b, t_strategy strategy,
 		simple_sort(a, b);
 	else if (strategy == STRATEGY_MEDIUM)
 		medium_sort(a, b);
+	else if (strategy == STRATEGY_COMPLEX)
+		complex_sort(a,b);
 	else if (strategy == STRATEGY_ADAPTIVE)
 		method = adaptive_sort(a, b, disorder);
 	if (output->count_only)

@@ -59,6 +59,10 @@ assignment compares values without generating stack moves.
 
 ## Complex Strategy - Binary Radix Sort
 
+Give each value a rank, starting at zero for the smallest. Then sort by the bits of the rank, one bit per pass, starting from the least significant bit. On pass k, every element whose bit k is 1 is rotated to the bottom of A with `ra`, and every element whose bit k is 0 is pushed to B. Once A has been fully scanned, B is emptied back onto A with `pa`. Each pass is stable: elements keep their relative order within each group, because pushing to B and popping back reverses the order twice. After the pass for the highest bit of n - 1, the stack is sorted by rank, so the loop stops. This is checked by the disorder ratio before each pass, so the loop can stop earlier if the stack is already in order.
+
+Each element is moved at most twice per pass, once by `ra` or `pb` and once by `pa`, so each pass uses at most **O(n)** moves. There are at most ⌈log₂ n⌉ passes, which gives **O(n log n)** moves in total. The rank assignment and the disorder ratio check compare values without generating stack moves. The strategy uses **O(1)** extra space beyond the node and stack storage.
+
 ## Adaptive strategy
 
 Disorder is the fraction of pairs that appear in the wrong order. Adaptive
@@ -72,7 +76,7 @@ Otherwise, the disorder score determines the strategy:
 | --- | --- | --- |
 | Below 0.2 | Selection sort | O(n²) |
 | 0.2 to below 0.5 | Chunk sort | O(n√n) |
-| 0.5 and above | Chunk sort until radix is integrated | O(n√n) currently, O(n log n) target |
+| 0.5 and above | Radix sort | O(n log n) |
 
 The two thresholds follow the project subject. The rotation check saves moves
 on cyclically sorted inputs across all three ranges. It uses O(1) extra space.
@@ -89,22 +93,13 @@ on cyclically sorted inputs across all three ranges. It uses O(1) extra space.
   reporting for `--bench` and `--count`.
 
 ## Miko's Contribution
-### nov 22
-I've started working on the main function by creating an `argument_checker` function.
-This function checks if the given input is actually an integer, eliminating arguments such as '--4', '+-5', '8x', an empty argument, or anything outside of the `INT_MIN` - `INT_MAX` range.
-I've used the `long long` data type for this function. The reasoning behind this is because of safety of system architecture, since on Windows operating systems, the regular `long` uses 32-bits; which is the same as the `int` data type. This could still cause silent overflow. Since we use Linux on our 42 network iMacs, which uses 64-bit `long`, it should work. However, `long long` usage turns out to be good practice in terms of compatibility. 
-On failure, the function returns `LLONG_MIN` value, since this can not be produced by a valid integer.
-I chose to consider +5 as a valid integer. 
-The functions takes the argument in string form and returns it as `long long`. I intend to re-use this function also to add them into the stack structure.
 
-### nov 25
-today I managed to finish the making of the stack with argument input. finishing the parsing making it ready for the operations. it checks for duplicate integers with some helper functions for the stack. it correctly frees up any allocated memory for any fail or error encountered.
-
-### nov 27
-fixed the edgecase on parsing and started the disorder function. using `double` and `long long` to be safe of for big stacks. 
-
-### nov 28
-fixed the disorder function and choosing to use all the numbers we calculate with as `long long`. this is because before saving a number to the correct datatype, the math happens before that, in the other `int` datatype. causing overflow when we read a stack of over 46.000 numbers. the `ARG_MAX` on the 42 schools computer is 2097152 bytes. technically that could mean around 147.000 arguments. making `long long` big enough for storing the pairs amount. the disorder function is not protected against `NULL` stacks, reasoning being for silent wrong argument passing. instead it would cause either a crash or unpredicted behaviour. 
+- Built `argument_checker` to validate each argument as an integer within `INT_MIN` to `INT_MAX`, rejecting inputs like `--4`, `+-5`, `8x`, and empty strings. Returns `LLONG_MIN` on failure.
+- Used `long long` for portability, since `long` is only 32 bits on Windows.
+- Built the stack from the arguments, rejecting duplicates and freeing all memory on error.
+- Wrote the disorder check, using `long long` and `double` so large stacks don't overflow or truncate the ratio.
+- Implemented the LSD radix sort `complex_sort`: ranks each element, then sorts by one bit per pass.
+- Left the disorder check unguarded against `NULL` stacks, so a caller error crashes visibly instead of returning a wrong result.
 
 # Resources
 
@@ -117,5 +112,5 @@ fixed the disorder function and choosing to use all the numbers we calculate wit
 
 ChatGPT and Codex were used to explain sorting and complexity, simulate chunk
 sorting, and assist with parts of the chunk and adaptive sorters, move reporting,
-and parser refactoring. They also helped review the code, test correctness and
+and parser refactoring. Claude was used for explaining new concepts, helping paint the bigger picture and planning tasks by breaking up the work. They also helped review the code, test correctness and
 memory handling, and organize this README.

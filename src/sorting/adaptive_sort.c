@@ -25,8 +25,14 @@ t_strategy	adaptive_sort(t_stack *a, t_stack *b, double disorder)
 		return (STRATEGY_SIMPLE);
 	}
 	else if (disorder < 0.5)
+	{
 		medium_sort(a, b);
-	else
-		medium_sort(a, b);
-	return (STRATEGY_MEDIUM);
+		return (STRATEGY_MEDIUM);
+	}
+	else if (disorder >= 0.5)
+	{
+		complex_sort(a, b);
+		return (STRATEGY_COMPLEX);
+	}
+	return (STRATEGY_NONE);
 }
